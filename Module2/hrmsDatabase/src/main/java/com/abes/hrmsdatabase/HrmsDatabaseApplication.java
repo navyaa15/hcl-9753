@@ -4,11 +4,11 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class HrmsdatabaseApplication {
+public class HrmsDatabaseApplication {
 
     public static void main(String[] args) {
 
-        SpringApplication.run(HrmsdatabaseApplication.class, args);
+        SpringApplication.run(HrmsDatabaseApplication.class, args);
         System.out.println("HRMS Database Application is running...");
     }
 
