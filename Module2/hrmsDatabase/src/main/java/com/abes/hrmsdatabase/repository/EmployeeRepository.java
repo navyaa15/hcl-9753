@@ -6,10 +6,10 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 public interface EmployeeRepository extends JpaRepository<Employee, Long> {
-    boolean existsByEmailIgnoreCase(String email);
-    @Query("SELECT e FROM Employee e WHERE e.email = :email AND e.password = :password")
-    Employee findLoginEmployee(
-            @Param("email") String email,
-            @Param("password") String password
-    );
+   boolean existsByEmail(String email);
+   @Query("SELECT e FROM Employee e WHERE e.email = :email AND e.password = :password")
+   Employee findLoginEmployee(
+           @Param("email") String email,
+           @Param("password") String password
+   );
 }

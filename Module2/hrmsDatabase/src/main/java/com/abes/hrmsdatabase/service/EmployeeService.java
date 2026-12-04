@@ -23,7 +23,7 @@ public class EmployeeService {
 
 
     public String verification(Employee emp){
-        if (employeeRepository.existsByEmailIgnoreCase(emp.getEmail())) {
+        if (employeeRepository.existsByEmail(emp.getEmail())) {
             return "";
         }
 

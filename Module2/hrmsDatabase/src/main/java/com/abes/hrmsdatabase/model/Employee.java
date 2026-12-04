@@ -9,7 +9,7 @@ import jakarta.persistence.Table;
 
 public class Employee {
     @Id
-    @Column(name = "empid")
+    @Column(name = "emp_id")
     private long empId;
     private String empName;
     private String designation;
