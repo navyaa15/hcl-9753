@@ -1,6 +1,6 @@
-package com.abes.payroll.client;
+package com.abes.hrmsdatabase.dto;
 
-public class AttendanceResponse {
+public class MonthlyAttendanceResponse {
 
     private long empId;
     private String empName;
@@ -9,13 +9,7 @@ public class AttendanceResponse {
     private int month;
     private int year;
 
-    public String getEmpName() {
-        return empName;
-    }
-
-    public void setEmpName(String empName) {
-        this.empName = empName;
-    }
+    private int presentDays;
 
     public long getEmpId() {
         return empId;
@@ -23,6 +17,14 @@ public class AttendanceResponse {
 
     public void setEmpId(long empId) {
         this.empId = empId;
+    }
+
+    public String getEmpName() {
+        return empName;
+    }
+
+    public void setEmpName(String empName) {
+        this.empName = empName;
     }
 
     public String getDesignation() {
@@ -57,9 +59,23 @@ public class AttendanceResponse {
         this.presentDays = presentDays;
     }
 
-    private int presentDays;
+    public MonthlyAttendanceResponse() {
+    }
 
-    public AttendanceResponse() {
+    public MonthlyAttendanceResponse(
+            long empId,
+            String empName,
+            String designation,
+            int month,
+            int year,
+            int presentDays) {
+
+        this.empId = empId;
+        this.empName = empName;
+        this.designation = designation;
+        this.month = month;
+        this.year = year;
+        this.presentDays = presentDays;
     }
 
 

@@ -2,50 +2,40 @@ package com.abes.hrmsdatabase.controller;
 
 import com.abes.hrmsdatabase.model.Employee;
 import com.abes.hrmsdatabase.service.EmployeeService;
+import org.springframework.aop.scope.ScopedProxyUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:5173")
-@RequestMapping("/v1/user")
+@CrossOrigin("http://localhost:5173/")
+@RequestMapping("/v1/user/api")
 public class EmployeeController {
-
     @Autowired
     private EmployeeService employeeService;
-
-    @GetMapping({"", "/"})
-    public String msg() {
-        return "<h2>Welcome to Springboot HRMS Database Application</h2>";
+    @GetMapping("/")
+    public String msg(){
+        return "<h2>Welcome to Sptinboot App development</h2>";
     }
 
-    @PostMapping("/register")
-    public String addnewEmployee(@RequestBody Employee employee) {
-        System.out.println(employee.getEmail());
-        return employeeService.createnewEmployee(employee);
+    @PostMapping("/addemp")
+    public String addnewEmployee(@RequestBody Employee emp){
+        System.out.println("Inside addemp endpoint");
+        System.out.println(emp.getEmail());
+        return  employeeService.createNewEmployee(emp);
     }
 
     @PostMapping("/login")
-    public String login(@RequestBody Employee employee) {
-        return employeeService.verification(
-                employee.getEmp_id(),
-                employee.getPassword()
-        );
+    public String login(@RequestParam long empid, @RequestParam String password){
+
+        return "";
+
     }
 
-    @GetMapping("/findbyid/{emp_id}")
-    public Employee getEmpByEmpId(@PathVariable long emp_id) {
-        return employeeService.getEmployeeById(emp_id);
+    @GetMapping("findbyid/{empid}")
+    public Employee getEmpById(@PathVariable long empid){
+        System.out.println("Employee id:"+empid);
+        return employeeService.getEmployeeById(empid);
     }
 
-    @DeleteMapping("/delete/{emp_id}")
-    public String deleteEmployee(@PathVariable long emp_id) {
-        return employeeService.deleteById(emp_id);
-    }
 
-    @PutMapping("/update/{emp_id}")
-    public String updateById(
-            @PathVariable long emp_id,
-            @RequestBody Employee employee) {
-        return employeeService.updateById(emp_id, employee);
-    }
 }
